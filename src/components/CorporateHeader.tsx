@@ -16,6 +16,7 @@ const NAV_ITEMS: NavLinkItem[] = [
   { to: '/services', label: 'Services', matchPrefix: '/services' },
   { to: '/products', label: 'Products', matchPrefix: '/products' },
   { to: '/portfolio', label: 'Portfolio', matchPrefix: '/portfolio' },
+  { to: '/#demo-projects', label: 'Demos' },
   { to: '/about', label: 'About Us', matchPrefix: '/about' },
   { to: '/internships', label: 'Internships', matchPrefix: '/internships' },
   { to: '/contact', label: 'Contact', matchPrefix: '/contact' },
@@ -80,7 +81,7 @@ export const CorporateHeader: React.FC = () => {
           </Link>
 
           {/* Zone 2: Primary Navigation Links */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-5">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item);
               return (

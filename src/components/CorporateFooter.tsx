@@ -144,6 +144,14 @@ export const CorporateFooter: React.FC = () => {
                 </li>
                 <li>
                   <Link
+                    to="/#demo-projects"
+                    className="inline-block hover:text-[#1d1d1f] hover:translate-x-0.5 hover:underline transition-all duration-150"
+                  >
+                    Demo Projects
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to="/about"
                     className="inline-block hover:text-[#1d1d1f] hover:translate-x-0.5 hover:underline transition-all duration-150"
                   >

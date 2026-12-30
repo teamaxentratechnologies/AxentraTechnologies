@@ -22,6 +22,7 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { Reveal, RevealGroup, RevealItem } from '../components/ui/Reveal';
 import { ServiceCard } from '../components/ui/ServiceCard';
 import { ProductCard } from '../components/products/ProductCard';
+import { DemoProjectsSection } from '../components/portfolio/DemoProjectsSection';
 import { TechGrid } from '../components/tech/TechGrid';
 import {
   HeroAmbientField,
@@ -734,8 +735,11 @@ export const HomePage: React.FC = () => {
         </Container>
       </Section>
 
-      {/* 8. Business Call-To-Action */}
-      <Section variant="alt">
+      {/* 8. Our Demo Projects */}
+      <DemoProjectsSection variant="alt" id="demo-projects" showPortfolioCta />
+
+      {/* 9. Business Call-To-Action */}
+      <Section variant="white">
         <Container size="narrow">
           <div className="text-center space-y-6">
             <Reveal direction="scale">
@@ -761,11 +765,11 @@ export const HomePage: React.FC = () => {
         </Container>
       </Section>
 
-      {/* 9. Internship Program Preview */}
-      <Section variant="white" compact>
+      {/* 10. Internship Program Preview */}
+      <Section variant="alt" compact>
         <Container>
           <Reveal direction="up">
-            <SpotlightCard className="rounded-[28px] border border-black/[0.08] hover:border-black/[0.14] bg-[#f5f5f7] transition-colors duration-300">
+            <SpotlightCard className="rounded-[28px] border border-black/[0.08] hover:border-black/[0.14] bg-white transition-colors duration-300">
               <div className="relative z-10 p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                 <Reveal direction="left" delay={0.06} className="max-w-2xl space-y-3">
                   <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#6e6e73]">

@@ -9,13 +9,14 @@ import { Button } from '../components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '../components/ui/Reveal';
 import { SpotlightCard } from '../components/motion/MotionPrimitives';
 import { ProjectGallery } from '../components/portfolio/ProjectGallery';
+import { DemoProjectsSection } from '../components/portfolio/DemoProjectsSection';
 
 export const PortfolioPage: React.FC = () => {
   return (
     <>
       <PageMeta
-        title="Portfolio & Case Studies — Axentra Technologies"
-        description="Explore real software platforms engineered by Axentra Technologies — including Family Chicken Shop (FCS) multi-shop POS billing and Finnaura Capital."
+        title="Portfolio & Demo Projects — Axentra Technologies"
+        description="Explore completed software platforms engineered by Axentra Technologies alongside 12 live website demo concepts across multiple industries."
       />
 
       {/* Page Header */}
@@ -163,8 +164,14 @@ export const PortfolioPage: React.FC = () => {
         })
       )}
 
+      {/* Live Demo Website Concepts */}
+      <DemoProjectsSection
+        variant={PORTFOLIO_PROJECTS.length % 2 === 1 ? 'alt' : 'white'}
+        id="demo-projects"
+      />
+
       {/* Bottom CTA Band */}
-      <Section variant={PORTFOLIO_PROJECTS.length % 2 === 1 ? 'alt' : 'white'}>
+      <Section variant={PORTFOLIO_PROJECTS.length % 2 === 1 ? 'white' : 'alt'}>
         <Container size="narrow">
           <div className="text-center space-y-5">
             <Reveal direction="scale">
