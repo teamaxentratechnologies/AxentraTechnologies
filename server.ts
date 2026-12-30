@@ -307,6 +307,33 @@ Return ONLY raw valid JSON.`;
   }
 });
 
+// Return clean JSON 404 for unknown API routes (never fall through to SPA HTML)
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
+// JSON error handler for malformed request bodies, oversized payloads, and unexpected errors
+app.use(
+  (
+    err: { status?: number; type?: string } & Error,
+    _req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+  ) => {
+    if (res.headersSent) {
+      return next(err);
+    }
+    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+      return res.status(400).json({ error: 'Invalid JSON payload.' });
+    }
+    if (err.type === 'entity.too.large' || err.status === 413) {
+      return res.status(413).json({ error: 'Request payload is too large.' });
+    }
+    console.error('Unhandled server error:', err);
+    return res.status(500).json({ error: 'Internal server error.' });
+  }
+);
+
 // Vite middleware for development / Express static for production
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
@@ -317,8 +344,25 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    app.use(
+      '/assets',
+      express.static(path.join(distPath, 'assets'), {
+        maxAge: '1y',
+        immutable: true,
+      })
+    );
+    app.use(
+      express.static(distPath, {
+        maxAge: 0,
+        setHeaders: (res, filePath) => {
+          if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

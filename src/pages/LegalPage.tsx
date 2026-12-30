@@ -44,15 +44,24 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
             {isPrivacy ? (
               <>
                 <p>
-                  {COMPANY.legalName} respects your privacy. Information submitted through our
-                  project inquiry form (such as your name, organization, email address, phone
-                  number, and project description) is used solely to review your request and
-                  communicate with you regarding your project.
+                  {COMPANY.legalName} ({COMPANY.tagline}) respects your privacy. Information
+                  submitted through our project inquiry form—such as your name, company, email
+                  address, optional phone or WhatsApp number, selected service, estimated budget
+                  in INR, and project description—is used solely to review your request and respond
+                  to you.
                 </p>
                 <p>
-                  Browser-based internship workspace progress (selected domain tracks, draft task
-                  submissions, and locally verified records) is stored locally in your browser via
-                  localStorage unless otherwise specified.
+                  When direct email delivery is enabled on the server, inquiry details are
+                  forwarded to our business inbox via the Resend email API. When unavailable, the
+                  form lets you open a prefilled draft in your own email application instead.
+                </p>
+                <p>
+                  Internship workspace preferences (selected domain track and sample or locally
+                  saved certificate records) are stored locally in your browser via{' '}
+                  <code className="text-[13.5px] bg-black/[0.05] px-1.5 py-0.5 rounded font-mono text-[#1d1d1f]">
+                    localStorage
+                  </code>{' '}
+                  and are not synced to a centralized registry unless a backend database is added.
                 </p>
                 <p>
                   For any privacy questions or data removal requests, contact us at{' '}
@@ -72,8 +81,14 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
                   contact forms, and internship workspace tools responsibly and for lawful purposes.
                 </p>
                 <p>
-                  Project engagements, timelines, deliverables, and pricing are governed by separate
-                  written agreements executed between {COMPANY.legalName} and each client.
+                  Project engagements, timelines, deliverables, payment milestones, and pricing are
+                  governed by separate written agreements executed between {COMPANY.legalName} and
+                  each client.
+                </p>
+                <p>
+                  Internship certificate record lookup currently checks browser-local sample and
+                  saved records; official issuance confirmations should be requested directly via
+                  email.
                 </p>
                 <p>
                   For questions regarding these terms, reach out to{' '}
