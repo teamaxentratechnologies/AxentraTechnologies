@@ -21,6 +21,9 @@ import { Button } from './components/ui/Button';
 const ServicesPage = lazy(() =>
   import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
 );
+const ProductsPage = lazy(() =>
+  import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage }))
+);
 const PortfolioPage = lazy(() =>
   import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }))
 );
@@ -163,6 +166,15 @@ function AppContent() {
     if (pathname.startsWith('/services/')) {
       const slug = pathname.slice('/services/'.length);
       return <ServicesPage selectedSlug={slug} />;
+    }
+
+    if (pathname === '/products') {
+      return <ProductsPage />;
+    }
+
+    if (pathname.startsWith('/products/')) {
+      const slug = pathname.slice('/products/'.length);
+      return <ProductsPage selectedSlug={slug} />;
     }
 
     if (pathname === '/portfolio') {

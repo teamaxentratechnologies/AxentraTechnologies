@@ -12,6 +12,61 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://axentratechnologies.vercel.app/products</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/inventory-management-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/retail-pos-and-billing-software</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/wholesale-management-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/restaurant-management-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/pharmacy-management-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/supermarket-management-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/jewellery-shop-management-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/crm-and-customer-management</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/business-accounting-software</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axentratechnologies.vercel.app/products/ecommerce-management-system</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://axentratechnologies.vercel.app/portfolio</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

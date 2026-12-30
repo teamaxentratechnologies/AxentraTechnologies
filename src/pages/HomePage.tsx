@@ -11,6 +11,7 @@ import studioHeroImg from '../assets/images/corp_studio_hero_1795784561880.webp'
 import architectureDarkImg from '../assets/images/corp_architecture_dark_1795784562327.webp';
 import designCraftImg from '../assets/images/corp_design_craft_1795784585659.webp';
 import { SERVICES } from '../data/services';
+import { PRODUCTS } from '../data/products';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '../data/projects';
 import { getTechLogo } from '../utils/getTechLogo';
 import { PageMeta } from '../components/PageMeta';
@@ -20,6 +21,7 @@ import { Button } from '../components/ui/Button';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Reveal, RevealGroup, RevealItem } from '../components/ui/Reveal';
 import { ServiceCard } from '../components/ui/ServiceCard';
+import { ProductCard } from '../components/products/ProductCard';
 import { TechGrid } from '../components/tech/TechGrid';
 import {
   HeroAmbientField,
@@ -477,8 +479,43 @@ export const HomePage: React.FC = () => {
         </Container>
       </Section>
 
-      {/* 4. Technologies We Use */}
-      <Section variant="alt" id="technologies">
+      {/* 4. Products & Solutions */}
+      <Section variant="alt" id="products">
+        <Container>
+          <Reveal direction="up">
+            <SectionHeading
+              eyebrow="Products & Solutions"
+              title="Software products built for everyday business operations."
+              subtitle="Explore ten configurable software solutions designed for retail shops, wholesalers, restaurants, pharmacies, showrooms, and growing brands in India."
+            />
+          </Reveal>
+
+          <RevealGroup
+            stagger={0.05}
+            className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            {PRODUCTS.map((product) => (
+              <RevealItem key={product.id} direction="up" className="h-full">
+                <ProductCard product={product} surface="white" compact />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+
+          <Reveal direction="fade" delay={0.12} className="mt-12 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Button to="/products" variant="primary" size="lg" showChevron>
+                Explore All Products & Solutions
+              </Button>
+              <Button to="/contact" variant="link" size="lg">
+                Request a Custom Solution
+              </Button>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
+
+      {/* 5. Technologies We Use */}
+      <Section variant="white" id="technologies">
         <Container>
           <Reveal direction="down">
             <SectionHeading
@@ -493,11 +530,11 @@ export const HomePage: React.FC = () => {
             <div className="relative overflow-hidden py-3">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-[#f5f5f7] to-transparent z-10"
+                className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-[#f5f5f7] to-transparent z-10"
+                className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10"
               />
 
               <div className="animate-marquee flex items-center gap-4">
@@ -539,8 +576,8 @@ export const HomePage: React.FC = () => {
         </Container>
       </Section>
 
-      {/* 5. Why Choose Axentra */}
-      <Section variant="white">
+      {/* 6. Why Choose Axentra */}
+      <Section variant="alt">
         <Container>
           <Reveal direction="up">
             <SectionHeading

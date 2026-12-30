@@ -3,6 +3,7 @@ import { CheckCircle2, AlertCircle, Loader2, Mail, Linkedin, Instagram, MessageC
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { COMPANY } from '../data/company';
 import { SERVICES, getServiceBySlug } from '../data/services';
+import { getProductBySlug } from '../data/products';
 import { useRouter } from '../lib/router';
 import { PageMeta } from '../components/PageMeta';
 import { Container } from '../components/ui/Container';
@@ -91,10 +92,42 @@ export const ContactPage: React.FC = () => {
     };
   }, []);
 
-  // Pre-select service from ?service=<slug> (supports legacy slugs)
+  // Pre-fill form from ?product=<slug> or ?service=<slug> (supports legacy service slugs)
   useEffect(() => {
     const params = new URLSearchParams(search);
+    const productSlug = params.get('product');
     const serviceSlug = params.get('service');
+
+    if (productSlug) {
+      const matchedProduct = getProductBySlug(productSlug);
+      if (matchedProduct) {
+        const matchedService = getServiceBySlug(matchedProduct.relatedServiceSlug);
+        let mappedProjectType = 'Web application';
+        if (matchedProduct.slug === 'ecommerce-management-system') {
+          mappedProjectType = 'E-commerce store';
+        } else if (
+          matchedProduct.slug === 'inventory-management-system' ||
+          matchedProduct.slug === 'retail-pos-and-billing-software' ||
+          matchedProduct.slug === 'wholesale-management-system' ||
+          matchedProduct.slug === 'pharmacy-management-system' ||
+          matchedProduct.slug === 'supermarket-management-system' ||
+          matchedProduct.slug === 'jewellery-shop-management-system' ||
+          matchedProduct.slug === 'business-accounting-software'
+        ) {
+          mappedProjectType = 'Inventory / billing system';
+        }
+
+        setForm((prev) => ({
+          ...prev,
+          service: matchedService ? matchedService.title : prev.service,
+          projectType: mappedProjectType,
+          description: `I am interested in your ${matchedProduct.name}. Please share more information about its features, pricing, and implementation.`,
+        }));
+        setErrors({});
+        return;
+      }
+    }
+
     if (serviceSlug) {
       const matched = getServiceBySlug(serviceSlug);
       if (matched) {

@@ -128,6 +128,14 @@ export const CorporateFooter: React.FC = () => {
                 </li>
                 <li>
                   <Link
+                    to="/products"
+                    className="inline-block hover:text-[#1d1d1f] hover:translate-x-0.5 hover:underline transition-all duration-150"
+                  >
+                    Products & Solutions
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to="/portfolio"
                     className="inline-block hover:text-[#1d1d1f] hover:translate-x-0.5 hover:underline transition-all duration-150"
                   >
