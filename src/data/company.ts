@@ -11,6 +11,7 @@ export const COMPANY = {
   internshipFormUrl: 'https://forms.gle/9s45mJvfkQNFuxYGA',
   // Leave empty unless real verified details are added:
   phone: '',
-  whatsapp: '',
+  whatsapp: '+91 7218918236',
+  whatsappDigits: '917218918236',
   address: '',
 } as const;

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { CheckCircle2, AlertCircle, Loader2, Mail, Linkedin, Instagram, Send } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, AlertCircle, Loader2, Mail, Linkedin, Instagram, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { COMPANY } from '../data/company';
 import { SERVICES, getServiceBySlug } from '../data/services';
@@ -76,9 +76,20 @@ export const ContactPage: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'fallback' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedbackMessage, setFeedbackMessage] = useState('');
   const [mailtoUrl, setMailtoUrl] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const isSubmittingRef = useRef(false);
+  const redirectTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current !== null) {
+        window.clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
 
   // Pre-select service from ?service=<slug> (supports legacy slugs)
   useEffect(() => {
@@ -109,6 +120,52 @@ export const ContactPage: React.FC = () => {
     ].filter((line): line is string => line !== null);
 
     return `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const buildWhatsAppHref = (data: ContactFormState): string => {
+    const lines = [
+      'Hello Axentra Technologies,',
+      '',
+      'I am interested in your services. Here are my enquiry details:',
+      '',
+      `Name: ${data.fullName.trim()}`,
+      `Email: ${data.email.trim()}`,
+      `Phone: ${data.phone.trim() || 'Not provided'}`,
+      `Business Name: ${data.company.trim() || 'Not provided'}`,
+      `Service Interested In: ${data.service.trim()}`,
+      ...(data.projectType.trim() ? [`Project Type: ${data.projectType.trim()}`] : []),
+      ...(data.budget.trim() ? [`Estimated Budget: ${data.budget.trim()}`] : []),
+      ...(data.timeline.trim() ? [`Project Timeline: ${data.timeline.trim()}`] : []),
+      `Project Details: ${data.description.trim()}`,
+      '',
+      'I look forward to hearing from your team.',
+    ];
+
+    return `https://wa.me/${COMPANY.whatsappDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const openWhatsApp = (url: string) => {
+    let isEmbedded = false;
+    try {
+      isEmbedded = window.self !== window.top;
+    } catch {
+      isEmbedded = true;
+    }
+
+    if (isEmbedded) {
+      // Open in a new tab inside iframe previews so wa.me frame restrictions never block the redirect
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      return;
+    }
+
+    window.location.href = url;
   };
 
   const validate = (): FormErrors => {
@@ -148,74 +205,77 @@ export const ContactPage: React.FC = () => {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleReset = () => {
+    if (redirectTimerRef.current !== null) {
+      window.clearTimeout(redirectTimerRef.current);
+      redirectTimerRef.current = null;
+    }
+    isSubmittingRef.current = false;
+    setStatus('idle');
+    setFeedbackMessage('');
+    setErrors({});
+    setWhatsappUrl('');
+    setMailtoUrl('');
+    setForm({
+      fullName: '',
+      company: '',
+      email: '',
+      phone: '',
+      service: '',
+      projectType: 'New product / SaaS',
+      budget: '',
+      timeline: '',
+      description: '',
+      website: '',
+    });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Prevent duplicate submissions and multiple redirects
+    if (isSubmittingRef.current || status === 'submitting') {
+      return;
+    }
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setStatus('error');
-      setFeedbackMessage('Please review the highlighted fields before submitting.');
+      setFeedbackMessage('Please review the highlighted fields before continuing.');
       return;
     }
 
+    // Silent honeypot protection against automated spam
+    if (form.website.trim().length > 0) {
+      setStatus('success');
+      setFeedbackMessage('Thank you. Your enquiry has been processed.');
+      return;
+    }
+
+    isSubmittingRef.current = true;
     setErrors({});
     setStatus('submitting');
     setFeedbackMessage('');
 
-    const fallbackHref = buildMailtoHref(form);
-    setMailtoUrl(fallbackHref);
+    const waHref = buildWhatsAppHref(form);
+    const emailHref = buildMailtoHref(form);
+    const submittedName = form.fullName.trim();
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
+    setWhatsappUrl(waHref);
+    setMailtoUrl(emailHref);
 
-      const payload = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        code?: string;
-        error?: string;
-      };
+    // Trigger redirect synchronously inside the submit gesture for reliable mobile/desktop handling
+    openWhatsApp(waHref);
 
-      if (response.ok && payload.ok) {
-        setStatus('success');
-        setFeedbackMessage(
-          `Thank you, ${form.fullName.trim()}. Your project inquiry has been received and our team will reply to ${form.email.trim()} shortly.`
-        );
-        setForm({
-          fullName: '',
-          company: '',
-          email: '',
-          phone: '',
-          service: '',
-          projectType: 'New product / SaaS',
-          budget: '',
-          timeline: '',
-          description: '',
-          website: '',
-        });
-        return;
-      }
-
-      if (response.status === 501 || response.status === 503 || response.status === 404 || payload.code === 'NOT_CONFIGURED') {
-        setStatus('fallback');
-        setFeedbackMessage(
-          'Direct email delivery is not configured on this preview server yet. Click the button below to open your prefilled inquiry in your email app.'
-        );
-        return;
-      }
-
-      setStatus('error');
+    redirectTimerRef.current = window.setTimeout(() => {
+      redirectTimerRef.current = null;
+      isSubmittingRef.current = false;
+      setStatus('success');
       setFeedbackMessage(
-        payload.error || 'Unable to send your message right now. You can also email us directly.'
+        `Thank you, ${submittedName}. Your enquiry details are ready in WhatsApp. If WhatsApp did not open automatically, use the button below.`
       );
-    } catch {
-      setStatus('fallback');
-      setFeedbackMessage(
-        'Direct API delivery is unavailable right now. Use the button below to open a prefilled email to our team.'
-      );
-    }
+    }, 450);
   };
 
   const inputBaseClass =
@@ -260,20 +320,42 @@ export const ContactPage: React.FC = () => {
                           <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
                         </div>
                         <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
-                          Inquiry Sent
+                          Opening WhatsApp
                         </h2>
                         <p className="text-[15px] leading-[1.6] text-[#6e6e73] max-w-md mx-auto">
                           {feedbackMessage}
                         </p>
-                        <div className="pt-3">
+                        <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+                          {whatsappUrl && (
+                            <a
+                              href={whatsappUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium px-6 py-2.5 transition-colors"
+                            >
+                              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                              <span>Open WhatsApp</span>
+                            </a>
+                          )}
                           <button
                             type="button"
-                            onClick={() => setStatus('idle')}
-                            className="rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium px-6 py-2.5 transition-colors cursor-pointer"
+                            onClick={handleReset}
+                            className="rounded-full border border-black/[0.12] hover:bg-black/[0.04] text-[#1d1d1f] text-[14px] font-medium px-6 py-2.5 transition-colors cursor-pointer"
                           >
-                            Send Another Inquiry
+                            Send Another Enquiry
                           </button>
                         </div>
+                        {mailtoUrl && (
+                          <div className="pt-1">
+                            <a
+                              href={mailtoUrl}
+                              className="text-[13px] text-[#0066cc] hover:underline font-medium inline-flex items-center gap-1.5"
+                            >
+                              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Prefer email? Open prefilled draft</span>
+                            </a>
+                          </div>
+                        )}
                       </motion.div>
                     ) : (
                       <motion.form
@@ -326,26 +408,6 @@ export const ContactPage: React.FC = () => {
                             </motion.div>
                           )}
 
-                          {status === 'fallback' && feedbackMessage && (
-                            <motion.div
-                              key="status-fallback"
-                              role="status"
-                              initial={prefersReduced ? false : { opacity: 0, y: -8 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                              transition={{ duration: 0.25, ease: PREMIUM_EASE }}
-                              className="rounded-2xl bg-blue-50 border border-blue-200 px-4 py-4 text-[14px] text-[#1d1d1f] space-y-3"
-                            >
-                              <p>{feedbackMessage}</p>
-                              <a
-                                href={mailtoUrl}
-                                className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium px-4 py-2 transition-colors"
-                              >
-                                <Mail className="w-4 h-4" aria-hidden="true" />
-                                <span>Open Email Draft to {COMPANY.email}</span>
-                              </a>
-                            </motion.div>
-                          )}
                         </AnimatePresence>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -566,15 +628,15 @@ export const ContactPage: React.FC = () => {
                             {status === 'submitting' ? (
                               <>
                                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                                <span>Sending...</span>
+                                <span>Opening WhatsApp...</span>
                               </>
                             ) : (
                               <>
-                                <Send
-                                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                <MessageCircle
+                                  className="w-4 h-4 transition-transform duration-200 group-hover:scale-105"
                                   aria-hidden="true"
                                 />
-                                <span>Submit Project Inquiry</span>
+                                <span>Submit</span>
                               </>
                             )}
                           </button>
@@ -617,13 +679,6 @@ export const ContactPage: React.FC = () => {
                       <div>
                         <p className="text-[12px] text-[#6e6e73] mb-1">Phone</p>
                         <p className="text-[#1d1d1f]">{COMPANY.phone}</p>
-                      </div>
-                    )}
-
-                    {COMPANY.whatsapp && (
-                      <div>
-                        <p className="text-[12px] text-[#6e6e73] mb-1">WhatsApp</p>
-                        <p className="text-[#1d1d1f]">{COMPANY.whatsapp}</p>
                       </div>
                     )}
 
