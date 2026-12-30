@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Check } from 'lucide-react';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
-import { SERVICES, ServiceItem } from '../data/services';
+import { SERVICES, ServiceItem, getServiceBySlug } from '../data/services';
 import { PageMeta } from '../components/PageMeta';
 import { Container } from '../components/ui/Container';
 import { Section } from '../components/ui/Section';
@@ -19,18 +19,18 @@ interface ServicesPageProps {
 export const ServicesPage: React.FC<ServicesPageProps> = ({ selectedSlug }) => {
   const prefersReduced = useReducedMotion();
 
+  const activeService: ServiceItem | undefined = selectedSlug
+    ? getServiceBySlug(selectedSlug)
+    : undefined;
+
   useEffect(() => {
-    if (!selectedSlug) return;
-    const el = document.getElementById(`service-${selectedSlug}`);
+    if (!activeService) return;
+    const el = document.getElementById(`service-${activeService.slug}`);
     if (el) {
       const y = el.getBoundingClientRect().top + window.scrollY - 72;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
-  }, [selectedSlug]);
-
-  const activeService: ServiceItem | undefined = selectedSlug
-    ? SERVICES.find((s) => s.slug === selectedSlug)
-    : undefined;
+  }, [activeService]);
 
   return (
     <>
@@ -38,12 +38,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ selectedSlug }) => {
         title={
           activeService
             ? `${activeService.title} — Axentra Technologies`
-            : 'Services — Axentra Technologies'
+            : 'IT & Software Services — Axentra Technologies'
         }
         description={
           activeService
             ? activeService.description
-            : 'Custom software development, web & mobile applications, AI automation, ERP/CRM systems, UI/UX design, cloud infrastructure, and IT consulting.'
+            : 'Custom software, websites, web and mobile apps, e-commerce, inventory management systems, business automation, UI/UX design, cloud deployment, and support in India.'
         }
       />
 
@@ -54,7 +54,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ selectedSlug }) => {
             <SectionHeading
               eyebrow="Capabilities & Services"
               title="Technology built for real operational needs."
-              subtitle="From custom software and digital transformation to mobile products, AI workflows, and cloud infrastructure—explore how we help organizations ship dependable systems."
+              subtitle="From custom software, websites, and mobile apps to e-commerce, inventory billing systems, business automation, and cloud deployment—built for growing organizations."
               as="h1"
               wordReveal
               immediate
@@ -66,7 +66,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ selectedSlug }) => {
             <LayoutGroup id="services-quick-jump">
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {SERVICES.map((service) => {
-                  const isSelected = selectedSlug === service.slug;
+                  const isSelected = activeService?.slug === service.slug;
                   return (
                     <Link
                       key={service.id}
@@ -99,7 +99,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ selectedSlug }) => {
       <div>
         {SERVICES.map((service, index) => {
           const isAlt = index % 2 === 1;
-          const isHighlighted = selectedSlug === service.slug;
+          const isHighlighted = activeService?.slug === service.slug;
 
           return (
             <Section
@@ -118,7 +118,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ selectedSlug }) => {
                         <ServiceIcon icon={service.icon} className="w-5 h-5 text-[#1d1d1f]" />
                       </div>
                       <span className="text-[13px] font-medium text-[#6e6e73] tabular-nums">
-                        0{index + 1}
+                        {String(index + 1).padStart(2, '0')}
                       </span>
                     </div>
 

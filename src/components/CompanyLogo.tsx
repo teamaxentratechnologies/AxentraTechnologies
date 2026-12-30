@@ -65,7 +65,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
                 AXENTRA
               </span>
               <span className={`font-medium ${dimensions.sub} ${secondaryTextColor}`}>
-                Technologies Pvt. Ltd.
+                Technologies
               </span>
             </>
           )}

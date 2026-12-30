@@ -1,9 +1,11 @@
 export type ServiceIconKey =
   | 'code'
   | 'globe'
+  | 'layout'
   | 'smartphone'
+  | 'shopping-cart'
+  | 'package'
   | 'sparkles'
-  | 'layers'
   | 'pen-tool'
   | 'cloud'
   | 'wrench';
@@ -11,10 +13,12 @@ export type ServiceIconKey =
 export interface ServiceItem {
   id: string;
   slug: string;
+  legacySlugs?: string[];
   title: string;
   shortDescription: string;
   description: string;
   icon: ServiceIconKey;
+  featured?: boolean;
   benefits: string[];
   technologies: string[];
   deliverables: string[];
@@ -22,183 +26,239 @@ export interface ServiceItem {
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'software-development',
-    slug: 'software-development',
-    title: 'Software Development',
+    id: 'custom-software-development',
+    slug: 'custom-software-development',
+    legacySlugs: ['software-development'],
+    title: 'Custom Software Development',
     shortDescription:
-      'Custom software, enterprise platforms, workflow automation, and SaaS products engineered for scale.',
+      'Tailored business software, SaaS platforms, and internal management systems built around your workflows.',
     description:
-      'We architect and build tailored software applications that streamline business operations, replace fragmented spreadsheets, and power digital transformation across your organization.',
+      'We design and build custom software applications that replace rigid spreadsheets and disconnected tools—engineered around your exact business rules, approvals, and reporting needs.',
     icon: 'code',
+    featured: true,
     benefits: [
-      'Built around your exact operational workflows rather than rigid off-the-shelf templates',
-      'Modular, maintainable architecture designed to evolve with your business',
-      'Role-based access control, audit trails, and clean API integrations',
+      'Built around your real operational workflows rather than rigid off-the-shelf templates',
+      'Modular, maintainable architecture designed to grow smoothly with your team',
+      'Role-based access control, clean data validation, and reliable API integrations',
     ],
-    technologies: ['TypeScript', 'Node.js', 'Java', 'Spring Boot', 'Python', 'PostgreSQL', 'MongoDB'],
+    technologies: ['TypeScript', 'Node.js', 'Java', 'Python', 'PostgreSQL', 'MongoDB'],
     deliverables: [
-      'Custom business management systems & internal tools',
-      'Multi-tenant SaaS platforms & subscription workflows',
-      'Enterprise software & automated operational pipelines',
-      'Clean technical documentation & handover repositories',
+      'Custom business management systems & internal operations tools',
+      'Multi-tenant SaaS platforms & subscription-ready portals',
+      'Role-based admin consoles, audit trails, and reporting views',
+      'Structured technical documentation & source code handover',
     ],
   },
   {
-    id: 'web-development',
-    slug: 'web-development',
-    title: 'Web Development',
+    id: 'website-development',
+    slug: 'website-development',
+    legacySlugs: ['web-development'],
+    title: 'Website Development',
     shortDescription:
-      'Fast, accessible business websites, web applications, e-commerce storefronts, and admin portals.',
+      'Fast, responsive corporate websites and landing pages crafted for trust, clarity, and search visibility.',
     description:
-      'From high-converting corporate websites to data-rich web applications and administrative portals, we craft responsive web products built for speed, reliability, and clarity.',
+      'We build modern business websites that load fast on Indian mobile networks, communicate your value clearly, and convert visitors into genuine project or sales inquiries.',
     icon: 'globe',
     benefits: [
-      'Responsive across mobile, tablet, and desktop screens with accessible markup',
-      'Search-friendly structure, fast load times, and clean front-end engineering',
-      'Secure customer portals, admin dashboards, and payment-ready storefronts',
+      'Mobile-first responsive layouts verified across phones, tablets, and desktops',
+      'Clean semantic HTML, structured metadata, and search-friendly architecture',
+      'Accessible typography, clear inquiry flows, and easy future content updates',
     ],
-    technologies: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL'],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Next.js'],
     deliverables: [
-      'Corporate & marketing websites built for clarity and conversion',
-      'Interactive web applications & role-specific admin dashboards',
-      'E-commerce platforms with catalog, checkout, and order management',
-      'Client & vendor portals with real-time reporting views',
+      'Corporate, startup, and service-business marketing websites',
+      'Product launch pages & conversion-focused inquiry funnels',
+      'SEO foundations including Open Graph, sitemap, and structured data',
+      'Fast static or edge-cached production deployment',
     ],
   },
   {
-    id: 'mobile-app-development',
-    slug: 'mobile-app-development',
-    title: 'Mobile App Development',
+    id: 'web-application-development',
+    slug: 'web-application-development',
+    title: 'Web Application Development',
     shortDescription:
-      'Native Android, iOS, and cross-platform mobile applications with smooth, dependable performance.',
+      'Interactive dashboards, customer portals, booking systems, and data-heavy browser applications.',
     description:
-      'We design and develop mobile applications that put your service directly in your customers’ hands—engineered for offline resilience, clean navigation, and reliable backend sync.',
+      'From real-time counter billing tools to client portals and financial planning platforms, we engineer dependable full-stack web applications that work seamlessly on any device.',
+    icon: 'layout',
+    featured: true,
+    benefits: [
+      'Single responsive codebase serving desktop staff and on-the-go mobile users',
+      'Fast client interfaces paired with structured, validated backend APIs',
+      'Filterable ledgers, PDF/CSV exports, and real-time operational summaries',
+    ],
+    technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'REST APIs'],
+    deliverables: [
+      'Role-specific admin dashboards & employee portals',
+      'Customer self-service apps, calculators, and inquiry desks',
+      'Interactive analytics, ledger search, and downloadable reports',
+      'Secure authentication & server-side input validation',
+    ],
+  },
+  {
+    id: 'mobile-application-development',
+    slug: 'mobile-application-development',
+    legacySlugs: ['mobile-app-development'],
+    title: 'Mobile Application Development',
+    shortDescription:
+      'Android, iOS, and cross-platform mobile apps engineered for smooth performance and everyday usability.',
+    description:
+      'We build intuitive mobile applications for customers and field teams—designed for responsive touch interactions, dependable API sync, and readiness for Google Play and App Store.',
     icon: 'smartphone',
     benefits: [
-      'Consistent experience across Android and iOS from a unified or native codebase',
-      'Smooth gesture navigation, push notifications, and secure local storage',
-      'Structured release preparation for Google Play Store and Apple App Store',
+      'Consistent Android and iOS experience from clean cross-platform or native builds',
+      'Touch-friendly navigation, push notifications, and resilient error handling',
+      'Structured release preparation and post-launch version updates',
     ],
-    technologies: ['Flutter', 'React Native', 'Kotlin', 'Swift', 'Firebase', 'REST APIs'],
+    technologies: ['Flutter', 'React Native', 'Kotlin', 'Swift', 'REST APIs'],
     deliverables: [
       'Cross-platform Android & iOS mobile applications',
-      'Native Android & iOS modules where hardware integration demands it',
-      'Backend API integration, authentication, and push notification pipelines',
-      'Store-ready builds, release checklists, and post-launch updates',
+      'Native mobile modules where device hardware access is required',
+      'Backend API integration, sign-in flows, and notifications',
+      'Store-ready builds, release checklists, and maintenance support',
     ],
   },
   {
-    id: 'ai-and-automation',
-    slug: 'ai-and-automation',
-    title: 'AI & Automation',
+    id: 'ecommerce-development',
+    slug: 'ecommerce-development',
+    title: 'E-commerce Development',
     shortDescription:
-      'AI-powered applications, intelligent assistants, workflow automation, and data-driven tools.',
+      'Online storefronts with product catalogs, UPI-ready checkout flows, order tracking, and admin control.',
     description:
-      'We integrate practical AI capabilities into real business software—automating repetitive intake, document processing, customer support routing, and analytical workflows.',
+      'Launch and scale an online store built for Indian shoppers—supporting fast mobile browsing, structured product catalogs, order management, and seamless payment gateway integration.',
+    icon: 'shopping-cart',
+    benefits: [
+      'Frictionless mobile checkout tuned for everyday Indian shopping habits',
+      'Centralized product, variant, pricing, and discount management',
+      'Automated order summaries, invoicing, and delivery status updates',
+    ],
+    technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Payment Gateways'],
+    deliverables: [
+      'Responsive storefront with category search, filters, and cart',
+      'Payment gateway integration (UPI, cards, net banking) via provider APIs',
+      'Admin panel for products, orders, customers, and coupons',
+      'Order confirmation emails & downloadable invoice support',
+    ],
+  },
+  {
+    id: 'inventory-management-systems',
+    slug: 'inventory-management-systems',
+    legacySlugs: ['erp-and-crm-solutions'],
+    title: 'Inventory Management Systems',
+    shortDescription:
+      'Multi-branch billing, POS counters, stock control, credit ledgers, and operational ERP/CRM tools.',
+    description:
+      'Keep every shop, warehouse, and counter synchronized in one system. We build practical inventory, billing, GST-ready record keeping, and credit tracking platforms tailored to retail and distribution teams.',
+    icon: 'package',
+    benefits: [
+      'Real-time visibility across stock levels, daily collections, and branch sales',
+      'Shared rate catalogs that update pricing consistently across every counter',
+      'Built-in credit ledgers, partial payment tracking, and PDF/CSV reporting',
+    ],
+    technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'SQL Server', 'PDF/CSV Export'],
+    deliverables: [
+      'Multi-shop POS & counter billing web applications',
+      'Centralized product catalog, per-unit rates, and stock alerts',
+      'Customer & B2B credit ledgers with pending bill settlement',
+      'Custom CRM pipelines, staff roles, and exportable business reports',
+    ],
+  },
+  {
+    id: 'business-automation',
+    slug: 'business-automation',
+    legacySlugs: ['ai-and-automation'],
+    title: 'Business Automation',
+    shortDescription:
+      'Workflow automation, AI-assisted tools, document processing, and smart reporting integrations.',
+    description:
+      'Cut down repetitive manual tasks across sales, operations, and support. We connect your existing tools and integrate practical AI workflows where they genuinely save time and reduce errors.',
     icon: 'sparkles',
     benefits: [
-      'Reduce manual triage and repetitive operational tasks across teams',
-      'Ground AI responses in your own structured data and business rules',
-      'Measure outcomes with clear human-in-the-loop review and guardrails',
+      'Automate repetitive intake, routing, follow-ups, and report generation',
+      'Keep human oversight with clear validation and transparent fallback handling',
+      'Connect web forms, email delivery, CRMs, and spreadsheets cleanly',
     ],
-    technologies: ['Python', 'Google Gemini API', 'TypeScript', 'FastAPI', 'Vector Search', 'Node.js'],
+    technologies: ['Python', 'Node.js', 'TypeScript', 'Google Gemini API', 'Webhooks', 'REST APIs'],
     deliverables: [
-      'AI-powered web & internal productivity applications',
-      'Domain-grounded chatbots and guided customer intake assistants',
-      'Automated document parsing, summarization, and workflow triggers',
-      'Data pipelines and predictive analytics integrations',
+      'Automated lead capture, notification, and follow-up workflows',
+      'AI-powered internal assistants & document summarization tools',
+      'Scheduled reporting pipelines and cross-system data sync',
+      'Practical API integrations connecting existing business apps',
     ],
   },
   {
-    id: 'erp-and-crm-solutions',
-    slug: 'erp-and-crm-solutions',
-    title: 'ERP & CRM Solutions',
+    id: 'ui-ux-design',
+    slug: 'ui-ux-design',
+    legacySlugs: ['ui-ux-and-product-design'],
+    title: 'UI/UX Design',
     shortDescription:
-      'Unified business management, CRM pipelines, employee records, inventory, billing, and operations.',
+      'Clean product interfaces, wireframes, interactive prototypes, and reusable component design systems.',
     description:
-      'Replace disconnected tools with centralized ERP and CRM software tailored to how your sales, finance, inventory, and operations teams actually work every day.',
-    icon: 'layers',
-    benefits: [
-      'Single source of truth for leads, customers, orders, stock, and invoicing',
-      'Automated billing schedules, approval steps, and team permissions',
-      'Real-time operational visibility without manual spreadsheet reconciliation',
-    ],
-    technologies: ['React', 'TypeScript', 'PostgreSQL', 'Node.js', 'Java', '.NET Core', 'Power BI'],
-    deliverables: [
-      'Custom CRM pipelines for lead tracking, follow-ups, and client history',
-      'Employee management, attendance, and departmental access portals',
-      'Inventory control, purchase orders, and stock-level alerts',
-      'Billing, invoicing, and operational reporting dashboards',
-    ],
-  },
-  {
-    id: 'ui-ux-and-product-design',
-    slug: 'ui-ux-and-product-design',
-    title: 'UI/UX & Product Design',
-    shortDescription:
-      'User research, wireframes, interactive prototypes, design systems, and end-to-end product design.',
-    description:
-      'Good software feels effortless. We start by understanding your users and business goals, translating complex workflows into calm, intuitive interfaces before writing production code.',
+      'Clear interfaces drive faster adoption and fewer support tickets. We map user journeys, prototype key screens before coding, and deliver consistent design systems built for accessibility.',
     icon: 'pen-tool',
     benefits: [
-      'Validate flows with clickable prototypes before investing in full development',
-      'Consistent component libraries that speed up engineering and future features',
-      'Clear information hierarchy and WCAG-conscious typography and contrast',
+      'Test flows with clickable prototypes before investing in full development',
+      'Consistent typography, spacing, and components across every screen',
+      'High-contrast, accessible layouts designed for real everyday users',
     ],
-    technologies: ['Figma', 'Design Systems', 'Interactive Prototyping', 'UX Architecture', 'WCAG Accessibility'],
+    technologies: ['Figma', 'Interactive Prototyping', 'Design Systems', 'UX Research', 'WCAG AA'],
     deliverables: [
-      'User journey mapping, information architecture & UX research',
-      'Low-fidelity wireframes and user flow diagrams',
-      'High-fidelity UI designs and clickable Figma prototypes',
-      'Reusable component design systems ready for engineering handoff',
+      'User flow diagrams, wireframes, and information architecture',
+      'High-fidelity responsive UI mockups for web and mobile',
+      'Reusable component tokens ready for clean frontend handoff',
+      'UX audits to simplify existing cluttered business software',
     ],
   },
   {
-    id: 'cloud-and-devops',
-    slug: 'cloud-and-devops',
-    title: 'Cloud & DevOps',
+    id: 'cloud-solutions-and-deployment',
+    slug: 'cloud-solutions-and-deployment',
+    legacySlugs: ['cloud-and-devops'],
+    title: 'Cloud Solutions & Deployment',
     shortDescription:
-      'Cloud deployment, infrastructure setup, automated CI/CD pipelines, hosting, and scalability.',
+      'Reliable hosting setup, CI/CD pipelines, containerized builds, domain configuration, and scaling.',
     description:
-      'We set up resilient cloud environments and automated delivery pipelines so your applications stay fast, secure, and straightforward to deploy as traffic grows.',
+      'We set up clean, cost-efficient cloud deployments so your applications stay fast, secure, and straightforward to update without paying for unnecessary infrastructure.',
     icon: 'cloud',
     benefits: [
-      'Repeatable, automated deployments with fewer manual release errors',
-      'Environment separation for staging and production verification',
-      'Optimized hosting, caching, and resource scaling to control cloud spend',
+      'Cost-conscious hosting choices matched to your actual traffic stage',
+      'Automated build and deployment pipelines that reduce manual release mistakes',
+      'Clean separation of staging and production environments with SSL',
     ],
-    technologies: ['AWS', 'Google Cloud', 'Docker', 'GitHub Actions', 'Nginx', 'Linux', 'Vercel'],
+    technologies: ['Vercel', 'AWS', 'Google Cloud', 'Docker', 'GitHub Actions', 'Linux'],
     deliverables: [
-      'Cloud architecture setup and production hosting configuration',
-      'Docker containerization and environment standardization',
-      'Automated CI/CD build, test, and deployment pipelines',
-      'Performance tuning, SSL, backup routines, and scaling readiness',
+      'Production deployment, custom domains, DNS, and SSL setup',
+      'Environment variable hygiene and secure server configuration',
+      'CI/CD automated build, type-check, and release pipelines',
+      'Backup routines, caching, and performance tuning guidance',
     ],
   },
   {
-    id: 'it-consulting-and-maintenance',
-    slug: 'it-consulting-and-maintenance',
-    title: 'IT Consulting & Maintenance',
+    id: 'maintenance-and-technical-support',
+    slug: 'maintenance-and-technical-support',
+    legacySlugs: ['it-consulting-and-maintenance'],
+    title: 'Maintenance & Technical Support',
     shortDescription:
-      'Technical consulting, system architecture reviews, upgrades, bug fixes, and ongoing optimization.',
+      'Ongoing bug fixes, dependency upgrades, security reviews, performance tuning, and technical guidance.',
     description:
-      'Whether you are planning a new digital transformation initiative or stabilizing an existing codebase, we provide clear architectural guidance and dependable long-term support.',
+      'Software needs dependable care after launch. We help teams stabilize existing applications, fix regressions quickly, upgrade outdated packages, and plan future features with clarity.',
     icon: 'wrench',
     benefits: [
-      'Objective technical guidance on stack choices, build-vs-buy, and roadmap planning',
-      'Proactive dependency updates, security patches, and performance bottleneck fixes',
-      'Reliable ongoing maintenance so your internal team can stay focused on growth',
+      'Fast resolution of production bugs and user-reported issues',
+      'Proactive security updates, performance audits, and cleanup',
+      'Honest build-vs-buy and architecture advice as your product evolves',
     ],
-    technologies: ['System Architecture', 'Code Audits', 'Performance Profiling', 'Database Tuning', 'TypeScript'],
+    technologies: ['Code Audits', 'Performance Profiling', 'TypeScript', 'Database Tuning', 'Security Hardening'],
     deliverables: [
-      'Technical discovery, architecture blueprints, and feasibility assessments',
-      'Legacy codebase modernization and framework upgrades',
-      'Dedicated bug resolution, regression fixes, and speed optimization',
-      'Structured maintenance retainers and operational support',
+      'Bug fixes, UI polish, and incremental feature enhancements',
+      'Legacy codebase modernization and dependency upgrades',
+      'Database indexing, query cleanup, and bundle size optimization',
+      'Structured handover documentation and ongoing support plans',
     ],
   },
 ];
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
-  return SERVICES.find((s) => s.slug === slug);
+  return SERVICES.find(
+    (s) => s.slug === slug || (s.legacySlugs && s.legacySlugs.includes(slug))
+  );
 }

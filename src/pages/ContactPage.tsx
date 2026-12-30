@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, AlertCircle, Loader2, Mail, Linkedin, Instagram, Send } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { COMPANY } from '../data/company';
-import { SERVICES } from '../data/services';
+import { SERVICES, getServiceBySlug } from '../data/services';
 import { useRouter } from '../lib/router';
 import { PageMeta } from '../components/PageMeta';
 import { Container } from '../components/ui/Container';
@@ -27,20 +27,24 @@ interface ContactFormState {
 type FormErrors = Partial<Record<keyof ContactFormState, string>>;
 
 const PROJECT_TYPES = [
-  'New product',
-  'Website',
-  'Mobile app',
-  'Redesign',
-  'Maintenance',
+  'New product / SaaS',
+  'Business website',
+  'Web application',
+  'Mobile app (Android / iOS)',
+  'E-commerce store',
+  'Inventory / billing system',
+  'Redesign or upgrade',
+  'Maintenance & support',
   'Other',
 ];
 
 const BUDGET_OPTIONS = [
   'Prefer to discuss',
-  'Under $2,500',
-  '$2,500 – $10,000',
-  '$10,000 – $25,000',
-  '$25,000+',
+  'Under ₹50,000',
+  '₹50,000 – ₹1,50,000',
+  '₹1,50,000 – ₹5,00,000',
+  '₹5,00,000 – ₹15,00,000',
+  '₹15,00,000+',
 ];
 
 const TIMELINE_OPTIONS = [
@@ -51,6 +55,8 @@ const TIMELINE_OPTIONS = [
 ];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Accepts Indian 10-digit mobile numbers (optional +91/0 prefix) or international numbers (7–15 digits)
+const PHONE_REGEX = /^(?:\+91[\s-]?)?[6-9]\d{9}$|^\+[1-9]\d{6,14}$/;
 
 export const ContactPage: React.FC = () => {
   const { search } = useRouter();
@@ -62,7 +68,7 @@ export const ContactPage: React.FC = () => {
     email: '',
     phone: '',
     service: '',
-    projectType: 'New product',
+    projectType: 'New product / SaaS',
     budget: '',
     timeline: '',
     description: '',
@@ -74,12 +80,12 @@ export const ContactPage: React.FC = () => {
   const [feedbackMessage, setFeedbackMessage] = useState('');
   const [mailtoUrl, setMailtoUrl] = useState('');
 
-  // Pre-select service from ?service=<slug>
+  // Pre-select service from ?service=<slug> (supports legacy slugs)
   useEffect(() => {
     const params = new URLSearchParams(search);
     const serviceSlug = params.get('service');
     if (serviceSlug) {
-      const matched = SERVICES.find((s) => s.slug === serviceSlug);
+      const matched = getServiceBySlug(serviceSlug);
       if (matched) {
         setForm((prev) => ({ ...prev, service: matched.title }));
       }
@@ -112,6 +118,16 @@ export const ContactPage: React.FC = () => {
     }
     if (!form.email.trim() || !EMAIL_REGEX.test(form.email.trim())) {
       next.email = 'Please enter a valid email address.';
+    }
+    const rawPhone = form.phone.trim();
+    if (rawPhone) {
+      const normalized = rawPhone.replace(/[\s\-()]/g, '');
+      const cleanForCheck = normalized.startsWith('0') && normalized.length === 11
+        ? normalized.slice(1)
+        : normalized;
+      if (!PHONE_REGEX.test(cleanForCheck)) {
+        next.phone = 'Enter a valid 10-digit Indian mobile number (e.g. +91 98765 43210) or international number.';
+      }
     }
     if (!form.service.trim()) {
       next.service = 'Please select the service you need.';
@@ -173,7 +189,7 @@ export const ContactPage: React.FC = () => {
           email: '',
           phone: '',
           service: '',
-          projectType: 'New product',
+          projectType: 'New product / SaaS',
           budget: '',
           timeline: '',
           description: '',
@@ -185,9 +201,8 @@ export const ContactPage: React.FC = () => {
       if (response.status === 501 || response.status === 503 || response.status === 404 || payload.code === 'NOT_CONFIGURED') {
         setStatus('fallback');
         setFeedbackMessage(
-          'Your email app will open with your inquiry prefilled so it goes directly to our team.'
+          'Direct email delivery is not configured on this preview server yet. Click the button below to open your prefilled inquiry in your email app.'
         );
-        window.location.href = fallbackHref;
         return;
       }
 
@@ -200,7 +215,6 @@ export const ContactPage: React.FC = () => {
       setFeedbackMessage(
         'Direct API delivery is unavailable right now. Use the button below to open a prefilled email to our team.'
       );
-      window.location.href = fallbackHref;
     }
   };
 
@@ -211,16 +225,16 @@ export const ContactPage: React.FC = () => {
     <>
       <PageMeta
         title="Contact & Start a Project — Axentra Technologies"
-        description="Discuss your custom software, web application, mobile app, AI workflow, or digital transformation project with Axentra Technologies."
+        description="Discuss your custom software, website, web or mobile app, e-commerce, inventory management, or automation project with Axentra Technologies in India."
       />
 
       <Section variant="white" className="pt-16 pb-20 md:pt-24 md:pb-28">
         <Container>
           <Reveal direction="fade" immediate>
             <SectionHeading
-              eyebrow="Start a Project"
+              eyebrow="Start a Project · Build smart. Scale faster."
               title="Tell us what you are building."
-              subtitle="Share your requirements and timeline. We will review your brief and follow up with clear next steps."
+              subtitle="Share your requirements, budget in INR, and timeline. We will review your brief and respond with clear next steps."
               as="h1"
               wordReveal
               immediate
@@ -403,18 +417,26 @@ export const ContactPage: React.FC = () => {
 
                           <div>
                             <label htmlFor="phone" className="block text-[13px] font-medium text-[#1d1d1f] mb-1.5">
-                              Phone Number
+                              Phone / WhatsApp <span className="text-[#6e6e73] font-normal">(Optional)</span>
                             </label>
                             <input
                               id="phone"
                               name="phone"
                               type="tel"
                               autoComplete="tel"
-                              placeholder="Optional phone or WhatsApp"
+                              inputMode="tel"
+                              placeholder="+91 98765 43210"
                               value={form.phone}
                               onChange={(e) => handleChange('phone', e.target.value)}
-                              className={inputBaseClass}
+                              aria-invalid={Boolean(errors.phone)}
+                              aria-describedby={errors.phone ? 'phone-error' : undefined}
+                              className={`${inputBaseClass} ${errors.phone ? 'border-rose-500' : ''}`}
                             />
+                            {errors.phone && (
+                              <p id="phone-error" className="mt-1.5 text-[12px] text-rose-600">
+                                {errors.phone}
+                              </p>
+                            )}
                           </div>
                         </div>
 
@@ -470,7 +492,7 @@ export const ContactPage: React.FC = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                           <div>
                             <label htmlFor="budget" className="block text-[13px] font-medium text-[#1d1d1f] mb-1.5">
-                              Estimated Budget <span className="text-[#6e6e73] font-normal">(Optional)</span>
+                              Estimated Budget (INR ₹) <span className="text-[#6e6e73] font-normal">(Optional)</span>
                             </label>
                             <select
                               id="budget"

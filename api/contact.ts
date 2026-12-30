@@ -1,10 +1,12 @@
 interface ApiRequest {
   method?: string;
+  headers?: Record<string, string | string[] | undefined>;
   body?: unknown;
 }
 
 interface ApiResponse {
   status: (code: number) => ApiResponse;
+  setHeader?: (name: string, value: string) => void;
   json: (data: unknown) => void;
 }
 
@@ -22,6 +24,26 @@ interface ContactPayload {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^(?:\+91[\s-]?)?[6-9]\d{9}$|^\+[1-9]\d{6,14}$/;
+
+// Best-effort per-instance rate limit for Vercel serverless invocations
+const RATE_WINDOW_MS = 15 * 60 * 1000;
+const RATE_MAX = 5;
+const rateBuckets = new Map<string, number[]>();
+
+function isRateLimited(clientKey: string): boolean {
+  const now = Date.now();
+  const recent = (rateBuckets.get(clientKey) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX) return true;
+  recent.push(now);
+  rateBuckets.set(clientKey, recent);
+  if (rateBuckets.size > 500) {
+    for (const [k, list] of rateBuckets.entries()) {
+      if (list.every((ts) => now - ts >= RATE_WINDOW_MS)) rateBuckets.delete(k);
+    }
+  }
+  return false;
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -40,6 +62,19 @@ function asCleanString(value: unknown, maxLength: number): string {
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+
+  const forwarded = req.headers?.['x-forwarded-for'];
+  const clientIp = Array.isArray(forwarded)
+    ? forwarded[0]
+    : typeof forwarded === 'string'
+      ? forwarded.split(',')[0].trim()
+      : 'unknown';
+
+  if (isRateLimited(clientIp)) {
+    res.setHeader?.('Retry-After', String(Math.ceil(RATE_WINDOW_MS / 1000)));
+    res.status(429).json({ error: 'Too many requests. Please wait a few minutes before trying again.' });
     return;
   }
 
@@ -71,6 +106,18 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     return;
   }
 
+  if (phone) {
+    const normalized = phone.replace(/[\s\-()]/g, '');
+    const cleanPhone =
+      normalized.startsWith('0') && normalized.length === 11 ? normalized.slice(1) : normalized;
+    if (!PHONE_REGEX.test(cleanPhone)) {
+      res.status(400).json({
+        error: 'Please provide a valid Indian mobile number or international phone number.',
+      });
+      return;
+    }
+  }
+
   if (!service) {
     res.status(400).json({ error: 'Please select the service you are looking for.' });
     return;
@@ -95,7 +142,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
 
   const subject = `New Project Inquiry: ${service} — ${fullName}`;
   const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; color: #1d1d1f; max-width: 640px;">
+    <div style="font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: #1d1d1f; max-width: 640px;">
       <h2 style="margin-bottom: 16px;">New Project Inquiry — Axentra Technologies</h2>
       <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
         <tr><td style="padding: 8px 0; color: #6e6e73; width: 160px;">Full Name</td><td style="padding: 8px 0;"><strong>${escapeHtml(fullName)}</strong></td></tr>
@@ -104,7 +151,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
         ${phone ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Phone</td><td style="padding: 8px 0;">${escapeHtml(phone)}</td></tr>` : ''}
         <tr><td style="padding: 8px 0; color: #6e6e73;">Service Required</td><td style="padding: 8px 0;">${escapeHtml(service)}</td></tr>
         ${projectType ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Project Type</td><td style="padding: 8px 0;">${escapeHtml(projectType)}</td></tr>` : ''}
-        ${budget ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Estimated Budget</td><td style="padding: 8px 0;">${escapeHtml(budget)}</td></tr>` : ''}
+        ${budget ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Estimated Budget (INR)</td><td style="padding: 8px 0;">${escapeHtml(budget)}</td></tr>` : ''}
         ${timeline ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Timeline</td><td style="padding: 8px 0;">${escapeHtml(timeline)}</td></tr>` : ''}
       </table>
       <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #e5e5e7;">

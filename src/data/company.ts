@@ -1,8 +1,10 @@
 export const COMPANY = {
   name: 'Axentra Technologies',
-  legalName: 'Axentra Technologies Pvt. Ltd.',
+  legalName: 'Axentra Technologies',
+  tagline: 'Build smart. Scale faster.',
+  market: 'India',
   shortTagline:
-    'Axentra Technologies helps businesses, startups and organizations turn ideas into powerful digital products and software solutions.',
+    'Axentra Technologies builds custom software, websites, web & mobile applications, e-commerce platforms, inventory systems, and business automation for growing businesses in India.',
   email: 'team.axentratechnologies@gmail.com',
   linkedin: 'https://linkedin.com/company/axentratechnologies',
   instagram: 'https://instagram.com/axentratechnologies',

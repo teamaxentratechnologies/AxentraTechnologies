@@ -21,6 +21,9 @@ export const CorporateFooter: React.FC = () => {
             >
               <CompanyLogo size="sm" compactText />
             </Link>
+            <p className="text-[12.5px] font-medium text-[#1d1d1f] tracking-[-0.01em]">
+              {COMPANY.tagline}
+            </p>
             <p className="text-[13px] leading-[1.6] text-[#6e6e73] max-w-xs">
               {COMPANY.shortTagline}
             </p>
@@ -71,7 +74,7 @@ export const CorporateFooter: React.FC = () => {
                 Services
               </h3>
               <ul className="space-y-2">
-                {SERVICES.slice(0, 4).map((s) => (
+                {SERVICES.slice(0, 5).map((s) => (
                   <li key={s.id}>
                     <Link
                       to={`/services/${s.slug}`}
@@ -89,7 +92,7 @@ export const CorporateFooter: React.FC = () => {
                 Solutions
               </h3>
               <ul className="space-y-2">
-                {SERVICES.slice(4).map((s) => (
+                {SERVICES.slice(5).map((s) => (
                   <li key={s.id}>
                     <Link
                       to={`/services/${s.slug}`}

@@ -156,16 +156,9 @@ const HomePortfolioCard: React.FC<{ project: PortfolioProject }> = ({ project })
 
           <p className="text-[15.5px] leading-[1.6] text-[#6e6e73]">{project.summary}</p>
 
-          <div className="flex flex-wrap gap-2 pt-1">
-            {project.modules.map((mod) => (
-              <span
-                key={mod}
-                className="px-3 py-1 rounded-full bg-white border border-black/[0.08] hover:border-[#0071e3]/35 text-[12.5px] font-medium text-[#1d1d1f] transition-colors"
-              >
-                {mod}
-              </span>
-            ))}
-          </div>
+          <p className="text-[13px] leading-[1.6] text-[#6e6e73] pt-1">
+            {project.modules.join(' · ')}
+          </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-4">
             <Button to={`/portfolio#${project.slug}`} variant="primary" showChevron>
@@ -299,8 +292,8 @@ export const HomePage: React.FC = () => {
   return (
     <>
       <PageMeta
-        title="Axentra Technologies — Custom Software, Web, Mobile & AI Solutions"
-        description="Axentra Technologies helps businesses, startups and organizations turn ideas into powerful digital products, custom software, web & mobile apps, AI automation, and cloud systems."
+        title="Axentra Technologies — Build smart. Scale faster."
+        description="Custom software development, websites, web and mobile apps, e-commerce, inventory management systems, business automation, UI/UX design, cloud deployment, and support for Indian businesses."
       />
 
       {/* 1. Hero Section */}
@@ -310,12 +303,12 @@ export const HomePage: React.FC = () => {
         <Container className="relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <Reveal direction="down" immediate delay={0.04} distance={14}>
-              <p className="text-[13px] font-medium text-[#6e6e73] tracking-[0.01em] mb-4">
-                Software Engineering & Digital Transformation
+              <p className="text-[13px] font-medium text-[#0066cc] tracking-[0.01em] mb-4">
+                Build smart. Scale faster. · Software & IT Solutions in India
               </p>
             </Reveal>
 
-            <h1 className="text-[clamp(2.5rem,5.5vw,5rem)] font-semibold tracking-[-0.035em] leading-[1.05] text-[#1d1d1f] [text-wrap:balance]">
+            <h1 className="text-[clamp(2.5rem,5.5vw,4.75rem)] font-semibold tracking-[-0.035em] leading-[1.06] text-[#1d1d1f] [text-wrap:balance]">
               <WordReveal
                 text="Software engineered for"
                 as="span"
@@ -335,9 +328,9 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <Reveal direction="up" immediate delay={0.32} distance={16}>
-              <p className="mt-6 text-[18px] md:text-[21px] leading-[1.45] text-[#6e6e73] max-w-2xl mx-auto font-normal">
-                Axentra Technologies helps businesses, startups and organizations turn ideas into
-                powerful digital products and software solutions.
+              <p className="mt-6 text-[17.5px] md:text-[20px] leading-[1.5] text-[#6e6e73] max-w-2xl mx-auto font-normal">
+                From custom software, websites, and mobile apps to e-commerce stores, inventory
+                billing systems, and automation—we build dependable products ready to scale.
               </p>
             </Reveal>
 
@@ -453,16 +446,29 @@ export const HomePage: React.FC = () => {
           <Reveal direction="up">
             <SectionHeading
               eyebrow="What We Build"
-              title="Comprehensive software capabilities under one roof."
-              subtitle="Eight specialized engineering and design practices built to take products from concept to dependable production."
+              title="Ten core software capabilities under one roof."
+              subtitle="End-to-end engineering, commerce, automation, design, cloud, and support built to take your ideas to dependable production."
             />
           </Reveal>
 
+          {/* Featured Flagship Pair */}
           <RevealGroup
-            stagger={0.055}
-            className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+            stagger={0.06}
+            className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-5"
           >
-            {SERVICES.map((service) => (
+            {SERVICES.filter((s) => s.featured).map((service) => (
+              <RevealItem key={service.id} direction="up" className="h-full">
+                <ServiceCard service={service} surface="alt" />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+
+          {/* Remaining 8 Capabilities — Balanced 4×2 Grid */}
+          <RevealGroup
+            stagger={0.045}
+            className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          >
+            {SERVICES.filter((s) => !s.featured).map((service) => (
               <RevealItem key={service.id} direction="up" className="h-full">
                 <ServiceCard service={service} surface="alt" />
               </RevealItem>
@@ -734,8 +740,8 @@ export const HomePage: React.FC = () => {
                   </h2>
                   <p className="text-[16px] leading-[1.55] text-[#6e6e73]">
                     Separate from our client services, we run structured 3-month and 6-month virtual
-                    internship tracks focused on practical tasks, code submissions, and certificate
-                    verification.
+                    internship tracks focused on practical tasks, guided code submissions, and
+                    certificate record lookup.
                   </p>
                 </Reveal>
                 <Reveal direction="right" delay={0.12} className="shrink-0">

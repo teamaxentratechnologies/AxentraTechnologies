@@ -14,8 +14,8 @@ export const PortfolioPage: React.FC = () => {
   return (
     <>
       <PageMeta
-        title="Our Work & Portfolio — Axentra Technologies"
-        description="Explore completed software systems engineered by Axentra Technologies, including Family Chicken Shop (FCS) and Finnaura Capital."
+        title="Portfolio & Case Studies — Axentra Technologies"
+        description="Explore real software platforms engineered by Axentra Technologies — including Family Chicken Shop (FCS) multi-shop POS billing and Finnaura Capital."
       />
 
       {/* Page Header */}

@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { DomainTrack, ViewMode } from '../types';
 import { Search } from 'lucide-react';
 import { getDomainIcon } from '../utils/getDomainIcon';
-import { getDomainImage } from '../utils/getDomainImage';
+import { getDomainImage, getDomainGradient } from '../utils/getDomainImage';
 import { motion } from 'motion/react';
-import { AnimatedWords } from './AnimatedWords';
+import { Reveal } from './ui/Reveal';
+import { WordReveal } from './motion/MotionPrimitives';
 
 interface DomainGridProps {
   domains: DomainTrack[];
@@ -20,6 +21,7 @@ export const DomainGrid: React.FC<DomainGridProps> = ({
 }) => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const categories = ['All', 'Software', 'Data', 'Core', 'Design & Cloud'];
 
@@ -43,26 +45,23 @@ export const DomainGrid: React.FC<DomainGridProps> = ({
       <div className="max-w-[1160px] mx-auto px-4 md:px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-6">
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="text-xs font-semibold text-indigo-600 uppercase tracking-widest mb-2"
-          >
-            Choose Your Path
-          </motion.div>
-          <AnimatedWords
+          <Reveal direction="down" immediate>
+            <p className="text-xs font-semibold text-indigo-600 mb-2">
+              Choose Your Path
+            </p>
+          </Reveal>
+          <WordReveal
             text="Available Internship Domain Tracks"
             as="h2"
+            immediate
             className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2.5 justify-center"
           />
-          <AnimatedWords
-            text="Select the domain track you want to enroll in. Gain structured deliverables, automated code evaluations, and verifiable credentials."
-            as="p"
-            className="text-slate-600 text-sm md:text-base justify-center"
-            delay={0.1}
-          />
+          <Reveal direction="up" immediate delay={0.1}>
+            <p className="text-slate-600 text-sm md:text-base">
+              Select the domain track you want to explore. Review structured deliverables,
+              recommended tools, and completion records.
+            </p>
+          </Reveal>
         </div>
 
         {/* Filters & Search */}
@@ -118,19 +117,27 @@ export const DomainGrid: React.FC<DomainGridProps> = ({
                   className="group relative p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-indigo-500/80 hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between"
                 >
                   <div>
-                    {/* Domain Card Image Banner */}
-                    <div className="relative w-full h-32 rounded-xl overflow-hidden mb-3.5 bg-slate-100">
-                      <img
-                        src={getDomainImage(d.id)}
-                        alt={d.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80';
-                        }}
-                      />
+                    {/* Domain Card Visual Banner */}
+                    <div
+                      className={`relative w-full h-32 rounded-xl overflow-hidden mb-3.5 bg-gradient-to-br ${getDomainGradient(d.category)}`}
+                    >
+                      {getDomainImage(d.id) && !failedImages[d.id] ? (
+                        <img
+                          src={getDomainImage(d.id)}
+                          alt={`${d.title} track`}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                          referrerPolicy="no-referrer"
+                          onError={() => setFailedImages((prev) => ({ ...prev, [d.id]: true }))}
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-end p-3.5">
+                          <span className="text-[11px] font-medium text-white/85">
+                            {d.category} · {d.totalTasks} tasks
+                          </span>
+                        </div>
+                      )}
                       <div className="absolute top-2.5 left-2.5 w-8 h-8 rounded-lg bg-white/90 backdrop-blur-xs border border-white/80 shadow-xs flex items-center justify-center group-hover:rotate-6 group-hover:scale-110 transition-transform duration-300">
                         {getDomainIcon(d.id, "w-4 h-4 text-indigo-600")}
                       </div>

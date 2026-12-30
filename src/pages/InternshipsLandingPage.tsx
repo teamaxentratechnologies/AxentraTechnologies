@@ -67,8 +67,8 @@ const HOW_IT_WORKS_STEPS = [
   },
   {
     num: '04',
-    title: 'Verify Your Certificate',
-    desc: 'Earn a unique verification ID that employers or institutions can look up online.',
+    title: 'Track Your Certificate Record',
+    desc: 'Receive a reference ID for your completion record that can be checked in the certificate lookup directory.',
   },
 ];
 
@@ -82,8 +82,8 @@ const FAQS = [
     a: 'Inside each domain workspace, you can inspect task requirements, submit your repository or solution notes, and track progress in your browser workspace alongside AI-assisted feedback.',
   },
   {
-    q: 'How can someone verify an Axentra internship certificate?',
-    a: 'Every issued certificate carries a unique verification code (such as AXT-2026-JFS-0142) that can be verified anytime on the Certificate Verification page.',
+    q: 'How does certificate lookup work?',
+    a: 'Sample and locally saved certificate records (such as AXT-2026-JFS-0142) can be looked up on the Certificate Verification page. Note that the lookup currently runs in local browser directory mode rather than a centralized online registry.',
   },
 ];
 
@@ -357,8 +357,9 @@ export const InternshipsLandingPage: React.FC = () => {
                     Certificate Verification
                   </h3>
                   <p className="text-[14.5px] leading-[1.6] text-[#6e6e73]">
-                    Issued certificates include a unique verification code so recruiters and academic
-                    coordinators can confirm completion records online.
+                    Check completion certificate reference IDs in our record lookup directory.
+                    Currently operates against local browser records while a centralized registry
+                    is planned.
                   </p>
                   <div className="pt-2">
                     <Link

@@ -36,9 +36,17 @@ export function getStoredCertificates(): CertificateData[] {
 }
 
 export function getActiveDomainId(): string {
-  return localStorage.getItem(KEYS.ACTIVE_DOMAIN) || 'react-web-dev';
+  try {
+    return localStorage.getItem(KEYS.ACTIVE_DOMAIN) || 'react-web-dev';
+  } catch {
+    return 'react-web-dev';
+  }
 }
 
 export function setActiveDomainId(id: string): void {
-  localStorage.setItem(KEYS.ACTIVE_DOMAIN, id);
+  try {
+    localStorage.setItem(KEYS.ACTIVE_DOMAIN, id);
+  } catch {
+    // Ignore storage quota or private-mode access errors
+  }
 }

@@ -2,9 +2,11 @@ import React from 'react';
 import {
   Code2,
   Globe,
+  LayoutDashboard,
   Smartphone,
+  ShoppingCart,
+  Package,
   Sparkles,
-  Layers,
   PenTool,
   Cloud,
   Wrench,
@@ -27,12 +29,16 @@ export const ServiceIcon: React.FC<ServiceIconProps> = ({
       return <Code2 className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'globe':
       return <Globe className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'layout':
+      return <LayoutDashboard className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'smartphone':
       return <Smartphone className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'shopping-cart':
+      return <ShoppingCart className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'package':
+      return <Package className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'sparkles':
       return <Sparkles className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
-    case 'layers':
-      return <Layers className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'pen-tool':
       return <PenTool className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'cloud':

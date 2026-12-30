@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { DomainTrack, TaskItem, TaskDifficulty } from '../types';
 import { getDomainIcon } from '../utils/getDomainIcon';
-import { getDomainImage } from '../utils/getDomainImage';
+import { getDomainImage, getDomainGradient } from '../utils/getDomainImage';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -349,15 +349,17 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
         {/* Main Header Card */}
         <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-2xs relative">
           {/* Header Banner */}
-          <div className="relative h-32 sm:h-40 md:h-48 w-full bg-slate-900 overflow-hidden">
-            <img
-              src={getDomainImage(domain.id)}
-              alt={domain.title}
-              decoding="async"
-              className="w-full h-full object-cover opacity-80"
-              referrerPolicy="no-referrer"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/20" />
+          <div className={`relative h-32 sm:h-40 md:h-48 w-full bg-gradient-to-br ${getDomainGradient(domain.category)} overflow-hidden`}>
+            {getDomainImage(domain.id) && (
+              <img
+                src={getDomainImage(domain.id)}
+                alt={domain.title}
+                decoding="async"
+                className="w-full h-full object-cover opacity-80"
+                referrerPolicy="no-referrer"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
             
             {/* Top Navigation Row overlay inside banner */}
             <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
@@ -469,7 +471,7 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                     badge: '1 Month Internship',
                     badgeBg: 'bg-slate-100 text-slate-500 border-slate-200',
                     desc: 'Fast-paced intensive program. Hands-on foundational project execution.',
-                    deliverables: '3 Projects + ISO Cert',
+                    deliverables: '3 Projects + Completion Cert',
                     disabled: true,
                     statusText: 'Temporarily Disabled',
                     paymentUrl: '',
@@ -581,18 +583,20 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                             <span>Temporarily Disabled</span>
                           </button>
                         ) : (
-                          <button
+                          <a
+                            href={plan.paymentUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             onClick={(e) => {
                               e.stopPropagation();
-                              setSelectedDuration(plan.duration as any);
+                              setSelectedDuration(plan.duration as '3 Months' | '6 Months');
                               onEnroll(domain);
-                              onToast(`Redirecting to registration for ${plan.duration} ${domain.title} Internship...`);
-                              window.open(plan.paymentUrl, '_blank', 'noopener,noreferrer');
+                              onToast(`Opening registration form for ${plan.duration} ${domain.title} Internship...`);
                             }}
                             className="w-full py-1.5 px-2.5 rounded-lg font-semibold text-xs transition-all duration-300 ease-in-out flex items-center justify-center gap-1 cursor-pointer bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
                           >
                             <span>{isSelected ? `Apply for ${plan.duration}` : `Apply (${plan.duration})`}</span>
-                          </button>
+                          </a>
                         )}
                       </div>
                     </div>
@@ -615,8 +619,8 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                   <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-2">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
-                  <div className="text-xs font-bold text-slate-900">ISO 9001 Accredited</div>
-                  <div className="text-[11px] text-slate-500">QR Verified Digital Certificate</div>
+                  <div className="text-xs font-bold text-slate-900">Completion Certificate</div>
+                  <div className="text-[11px] text-slate-500">Digital Certificate with Record ID</div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-1">
@@ -805,7 +809,7 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                   </div>
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                    <span>Earn a tamper-proof ISO certified certificate shareable on LinkedIn.</span>
+                    <span>Receive a completion certificate reference ID to share on your resume and LinkedIn.</span>
                   </div>
                 </div>
               </div>
@@ -834,7 +838,7 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
                     <span className="font-mono text-indigo-600 font-bold text-xs">04. Certified</span>
                     <div className="font-bold text-slate-800">Get Certificate</div>
-                    <div className="text-slate-500 text-[11px]">Receive ISO 9001 verified certificate with QR code.</div>
+                    <div className="text-slate-500 text-[11px]">Receive a completion certificate record ID for your portfolio.</div>
                   </div>
                 </div>
               </div>
@@ -926,19 +930,19 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">ISO 9001:2015 Accredited Certification</h3>
-                  <p className="text-xs text-slate-500">Every graduate receives a tamper-proof digital certificate backed by Axentra Technologies.</p>
+                  <h3 className="text-base font-bold text-slate-900">Track Completion Certificate</h3>
+                  <p className="text-xs text-slate-500">Completing your track tasks unlocks a completion certificate record ID from Axentra Technologies.</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="font-bold text-slate-900">QR Code Verification</div>
-                  <div className="text-slate-600">Employers and recruiters can scan the embedded QR code to instantly verify your completion record.</div>
+                  <div className="font-bold text-slate-900">Reference ID Lookup</div>
+                  <div className="text-slate-600">Certificates include a reference ID that can be checked in the Certificate Record Lookup section (currently local directory mode).</div>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <div className="font-bold text-slate-900">LinkedIn Shareable</div>
-                  <div className="text-slate-600">One-click addition to your LinkedIn Licenses & Certifications profile section.</div>
+                  <div className="font-bold text-slate-900">Portfolio & LinkedIn Ready</div>
+                  <div className="text-slate-600">Include your completed project repositories and certificate details in your resume and LinkedIn profile.</div>
                 </div>
               </div>
             </motion.div>

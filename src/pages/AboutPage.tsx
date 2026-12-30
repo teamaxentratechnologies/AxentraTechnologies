@@ -45,7 +45,7 @@ export const AboutPage: React.FC = () => {
     <>
       <PageMeta
         title="About Us — Axentra Technologies"
-        description="Learn about Axentra Technologies: our vision, mission, engineering philosophy, and commitment to building reliable digital products."
+        description="Learn about Axentra Technologies — Build smart. Scale faster. Our vision, mission, engineering philosophy, and commitment to dependable software for Indian businesses."
       />
 
       {/* Hero Intro */}
@@ -54,7 +54,7 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <Reveal direction="left" immediate className="lg:col-span-7 space-y-5">
               <SectionHeading
-                eyebrow="About Axentra Technologies"
+                eyebrow="About Axentra Technologies · Build smart. Scale faster."
                 title="Built to turn complex business problems into calm, dependable software."
                 align="left"
                 as="h1"
@@ -62,10 +62,10 @@ export const AboutPage: React.FC = () => {
                 immediate
               />
               <p className="text-[17px] leading-[1.6] text-[#6e6e73] max-w-2xl">
-                Axentra Technologies is a software development and digital transformation partner
-                for startups, growing businesses, and organizations. We combine product design,
-                full-stack engineering, AI automation, and cloud infrastructure to deliver tools
-                that teams rely on every day.
+                Axentra Technologies is a software development and IT solutions partner serving
+                businesses, startups, and organizations across India. We combine UI/UX design,
+                full-stack engineering, e-commerce, inventory management, business automation, and
+                cloud deployment to deliver tools that teams rely on every day.
               </p>
             </Reveal>
 
