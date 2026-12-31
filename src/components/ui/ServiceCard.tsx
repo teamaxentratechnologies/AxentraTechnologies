@@ -27,6 +27,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
       <SpotlightCard className="rounded-[24px] h-full">
         <Link
           to={`/services/${service.slug}`}
+          data-cursor="Explore"
           className={`group relative overflow-hidden rounded-[24px] p-7 sm:p-8 ${bgClass} border border-black/[0.08] hover:border-[#0071e3]/30 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_42px_rgba(0,0,0,0.08)] transition-all duration-300 ease-out flex flex-col justify-between h-full`}
         >
           <div className="relative z-10">

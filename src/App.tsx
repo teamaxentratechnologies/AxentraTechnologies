@@ -12,6 +12,7 @@ import { RouterProvider, useRouter } from './lib/router';
 import { CorporateHeader } from './components/CorporateHeader';
 import { CorporateFooter } from './components/CorporateFooter';
 import { PageMeta } from './components/PageMeta';
+import { CustomCursor } from './components/motion/CinematicMotion';
 import { HomePage } from './pages/HomePage';
 import { Container } from './components/ui/Container';
 import { Section } from './components/ui/Section';
@@ -310,6 +311,8 @@ function AppContent() {
       >
         Skip to main content
       </a>
+
+      <CustomCursor />
 
       <CorporateHeader />
 

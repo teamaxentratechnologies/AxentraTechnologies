@@ -69,7 +69,7 @@ export const CorporateHeader: React.FC = () => {
         <ScrollProgressBar />
         <nav
           aria-label="Primary navigation"
-          className="max-w-[1120px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-8"
+          className="max-w-[1120px] mx-auto h-full px-4 sm:px-6 lg:px-6 flex items-center justify-between gap-4 xl:gap-8"
         >
           {/* Zone 1: Brand Wordmark & Logo */}
           <Link
@@ -81,7 +81,7 @@ export const CorporateHeader: React.FC = () => {
           </Link>
 
           {/* Zone 2: Primary Navigation Links */}
-          <div className="hidden lg:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-3.5 xl:gap-5">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item);
               return (
@@ -89,7 +89,7 @@ export const CorporateHeader: React.FC = () => {
                   key={item.to}
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative text-[12.5px] leading-none tracking-[-0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 py-2 ${
+                  className={`relative text-[12px] xl:text-[12.5px] leading-none tracking-[-0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 py-2 ${
                     active
                       ? 'text-[#1d1d1f] font-medium'
                       : 'text-[#6e6e73] hover:text-[#1d1d1f] font-normal'
@@ -101,7 +101,7 @@ export const CorporateHeader: React.FC = () => {
                       layoutId="corp-nav-indicator"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-[11px] h-[2px] rounded-full bg-[#1d1d1f]"
+                      className="absolute inset-x-0 -bottom-[10px] h-[2px] rounded-full bg-[#1d1d1f]"
                     />
                   )}
                 </Link>

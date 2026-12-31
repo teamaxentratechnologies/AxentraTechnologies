@@ -7,8 +7,6 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import studioHeroImg from '../assets/images/corp_studio_hero_1795784561880.webp';
-import architectureDarkImg from '../assets/images/corp_architecture_dark_1795784562327.webp';
 import designCraftImg from '../assets/images/corp_design_craft_1795784585659.webp';
 import { SERVICES } from '../data/services';
 import { PRODUCTS } from '../data/products';
@@ -24,15 +22,21 @@ import { ServiceCard } from '../components/ui/ServiceCard';
 import { ProductCard } from '../components/products/ProductCard';
 import { DemoProjectsSection } from '../components/portfolio/DemoProjectsSection';
 import { TechGrid } from '../components/tech/TechGrid';
+import { CinematicHeroStage } from '../components/home/CinematicHeroStage';
+import { PinnedProcessStage } from '../components/home/PinnedProcessStage';
 import {
-  HeroAmbientField,
-  WordReveal,
   ClipImageReveal,
   ParallaxFrame,
   SpotlightCard,
   LineDraw,
   PREMIUM_EASE,
 } from '../components/motion/MotionPrimitives';
+import {
+  CinematicAperture,
+  MagneticButton,
+  ScrollDirectionShift,
+  SectionCurtain,
+} from '../components/motion/CinematicMotion';
 import { Link } from '../lib/router';
 
 const MARQUEE_TECH = [
@@ -288,9 +292,7 @@ const HomePortfolioCard: React.FC<{ project: PortfolioProject }> = ({ project })
 };
 
 export const HomePage: React.FC = () => {
-  const [heroImgErr, setHeroImgErr] = useState(false);
   const [craftImgErr, setCraftImgErr] = useState(false);
-  const [darkImgErr, setDarkImgErr] = useState(false);
 
   return (
     <>
@@ -299,84 +301,8 @@ export const HomePage: React.FC = () => {
         description="Custom software development, websites, web and mobile apps, e-commerce, inventory management systems, business automation, UI/UX design, cloud deployment, and support for Indian businesses."
       />
 
-      {/* 1. Hero Section */}
-      <Section variant="white" className="relative pt-16 pb-20 md:pt-24 md:pb-28">
-        <HeroAmbientField />
-
-        <Container className="relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <Reveal direction="down" immediate delay={0.04} distance={14}>
-              <p className="text-[13px] font-medium text-[#0066cc] tracking-[0.01em] mb-4">
-                Build smart. Scale faster. · Software & IT Solutions in India
-              </p>
-            </Reveal>
-
-            <h1 className="text-[clamp(2.5rem,5.5vw,4.75rem)] font-semibold tracking-[-0.035em] leading-[1.06] text-[#1d1d1f] [text-wrap:balance]">
-              <WordReveal
-                text="Software engineered for"
-                as="span"
-                immediate
-                delay={0.06}
-                stagger={0.055}
-                className="block"
-              />
-              <WordReveal
-                text="what your business builds next."
-                as="span"
-                immediate
-                delay={0.18}
-                stagger={0.055}
-                className="block"
-              />
-            </h1>
-
-            <Reveal direction="up" immediate delay={0.32} distance={16}>
-              <p className="mt-6 text-[17.5px] md:text-[20px] leading-[1.5] text-[#6e6e73] max-w-2xl mx-auto font-normal">
-                From custom software, websites, and mobile apps to e-commerce stores, inventory
-                billing systems, and automation—we build dependable products ready to scale.
-              </p>
-            </Reveal>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
-              <Reveal direction="up" immediate delay={0.38} distance={14}>
-                <Button to="/contact" variant="primary" size="lg">
-                  Start Your Project
-                </Button>
-              </Reveal>
-              <Reveal direction="up" immediate delay={0.44} distance={14}>
-                <Button to="/services" variant="link" size="lg">
-                  Explore Our Services
-                </Button>
-              </Reveal>
-            </div>
-          </div>
-
-          <div className="mt-14 md:mt-16">
-            <ParallaxFrame offset={18}>
-              <ClipImageReveal immediate delay={0.28} radius="28px" direction="up">
-                <div className="group rounded-[28px] overflow-hidden border border-black/[0.08] bg-[#f5f5f7] shadow-[0_12px_48px_rgba(0,0,0,0.06)] hover:shadow-[0_22px_60px_rgba(0,0,0,0.09)] transition-shadow duration-500">
-                  {!heroImgErr ? (
-                    <img
-                      src={studioHeroImg}
-                      alt="Axentra Technologies software engineering workstation"
-                      decoding="async"
-                      fetchPriority="high"
-                      onError={() => setHeroImgErr(true)}
-                      className="w-full h-[260px] sm:h-[380px] md:h-[480px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.022]"
-                    />
-                  ) : (
-                    <div className="w-full h-[260px] sm:h-[380px] md:h-[480px] bg-gradient-to-br from-[#f5f5f7] to-[#e8e8ed] flex items-center justify-center p-8 text-center">
-                      <p className="text-[15px] text-[#6e6e73]">
-                        Custom Software · Web & Mobile Applications · AI & Cloud Systems
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </ClipImageReveal>
-            </ParallaxFrame>
-          </div>
-        </Container>
-      </Section>
+      {/* 1. Cinematic Hero Opening */}
+      <CinematicHeroStage />
 
       {/* 2. Company Overview */}
       <Section variant="alt">
@@ -418,66 +344,73 @@ export const HomePage: React.FC = () => {
             </Reveal>
 
             <div className="lg:col-span-6">
-              <ParallaxFrame offset={16}>
-                <ClipImageReveal direction="left" delay={0.08} radius="24px">
-                  <div className="group rounded-[24px] overflow-hidden border border-black/[0.08] bg-white shadow-[0_6px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_44px_rgba(0,0,0,0.08)] transition-shadow duration-300">
-                    {!craftImgErr ? (
-                      <img
-                        src={designCraftImg}
-                        alt="Product design wireframes and engineering architecture desk"
-                        loading="lazy"
-                        decoding="async"
-                        onError={() => setCraftImgErr(true)}
-                        className="w-full h-[300px] sm:h-[380px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="w-full h-[300px] sm:h-[380px] bg-[#e8e8ed] flex items-center justify-center p-8 text-[#6e6e73] text-sm">
-                        Architecture & Product Craftsmanship
-                      </div>
-                    )}
-                  </div>
-                </ClipImageReveal>
-              </ParallaxFrame>
+              <CinematicAperture radius="24px">
+                <div className="group rounded-[24px] overflow-hidden border border-black/[0.08] bg-white shadow-[0_10px_40px_rgba(0,0,0,0.06)]">
+                  {!craftImgErr ? (
+                    <img
+                      src={designCraftImg}
+                      alt="Product design wireframes and engineering architecture desk"
+                      loading="lazy"
+                      decoding="async"
+                      onError={() => setCraftImgErr(true)}
+                      className="w-full h-[300px] sm:h-[400px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="w-full h-[300px] sm:h-[400px] bg-[#e8e8ed] flex items-center justify-center p-8 text-[#6e6e73] text-sm">
+                      Architecture & Product Craftsmanship
+                    </div>
+                  )}
+                </div>
+              </CinematicAperture>
             </div>
           </div>
         </Container>
       </Section>
 
-      {/* 3. Services Overview */}
+      {/* 3. Services Overview — Directional Scroll-Scrubbed Storytelling + 3D Depth */}
       <Section variant="white">
-        <Container>
-          <Reveal direction="up">
-            <SectionHeading
-              eyebrow="What We Build"
-              title="Ten core software capabilities under one roof."
-              subtitle="End-to-end engineering, commerce, automation, design, cloud, and support built to take your ideas to dependable production."
-            />
-          </Reveal>
+        <SectionCurtain>
+          <Container>
+            <Reveal direction="up">
+              <SectionHeading
+                eyebrow="What We Build"
+                title="Ten core software capabilities under one roof."
+                subtitle="End-to-end engineering, commerce, automation, design, cloud, and support built to take your ideas to dependable production."
+              />
+            </Reveal>
 
-          {/* Featured Flagship Pair */}
-          <RevealGroup
-            stagger={0.06}
-            className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-5"
-          >
-            {SERVICES.filter((s) => s.featured).map((service) => (
-              <RevealItem key={service.id} direction="up" className="h-full">
-                <ServiceCard service={service} surface="alt" />
-              </RevealItem>
-            ))}
-          </RevealGroup>
+            {/* Featured Flagship Pair — Opposing Scroll-Linked Slide */}
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {SERVICES.filter((s) => s.featured).map((service, idx) => (
+                <ScrollDirectionShift
+                  key={service.id}
+                  direction={idx % 2 === 0 ? 'left' : 'right'}
+                  distance={24}
+                  className="h-full"
+                >
+                  <ServiceCard service={service} surface="alt" />
+                </ScrollDirectionShift>
+              ))}
+            </div>
 
-          {/* Remaining 8 Capabilities — Balanced 4×2 Grid */}
-          <RevealGroup
-            stagger={0.045}
-            className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
-          >
-            {SERVICES.filter((s) => !s.featured).map((service) => (
-              <RevealItem key={service.id} direction="up" className="h-full">
-                <ServiceCard service={service} surface="alt" />
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
+            {/* Remaining 8 Capabilities — Alternating Directional Drift */}
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {SERVICES.filter((s) => !s.featured).map((service, idx) => {
+                const dir = idx % 4 === 0 ? 'left' : idx % 4 === 3 ? 'right' : 'up';
+                return (
+                  <ScrollDirectionShift
+                    key={service.id}
+                    direction={dir}
+                    distance={dir === 'up' ? 20 : 22}
+                    className="h-full"
+                  >
+                    <ServiceCard service={service} surface="alt" />
+                  </ScrollDirectionShift>
+                );
+              })}
+            </div>
+          </Container>
+        </SectionCurtain>
       </Section>
 
       {/* 4. Products & Solutions */}
@@ -614,70 +547,8 @@ export const HomePage: React.FC = () => {
         </Container>
       </Section>
 
-      {/* 6. Development Process (Dark Feature Section) */}
-      <Section variant="dark">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-14">
-            <Reveal direction="left" className="lg:col-span-6 space-y-5">
-              <SectionHeading
-                eyebrow="How We Deliver"
-                title="A clear seven-stage engineering process."
-                subtitle="Every engagement follows a structured cadence so stakeholders always know what is designed, built, tested, and shipped next."
-                align="left"
-                dark
-              />
-            </Reveal>
-
-            <div className="lg:col-span-6">
-              <ParallaxFrame offset={14}>
-                <ClipImageReveal direction="center" delay={0.08} radius="24px">
-                  <div className="group rounded-[24px] overflow-hidden border border-white/[0.12] hover:border-white/[0.24] bg-[#1d1d1f] transition-colors duration-300">
-                    {!darkImgErr ? (
-                      <img
-                        src={architectureDarkImg}
-                        alt="Modular engineering infrastructure architecture"
-                        loading="lazy"
-                        decoding="async"
-                        onError={() => setDarkImgErr(true)}
-                        className="w-full h-[220px] sm:h-[260px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="w-full h-[220px] sm:h-[260px] bg-[#1d1d1f] flex items-center justify-center p-6 text-[#a1a1a6] text-sm">
-                        Precision Software Architecture
-                      </div>
-                    )}
-                  </div>
-                </ClipImageReveal>
-              </ParallaxFrame>
-            </div>
-          </div>
-
-          <RevealGroup
-            stagger={0.05}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-          >
-            {PROCESS_STAGES.map((stage) => (
-              <RevealItem key={stage.step} direction="up" className="h-full">
-                <SpotlightCard dark className="rounded-[20px] h-full">
-                  <div className="relative z-10 rounded-[20px] bg-[#1d1d1f] border border-white/[0.1] hover:border-[#2997ff]/40 hover:bg-[#242426] hover:-translate-y-1 transition-all duration-300 ease-out p-6 h-full flex flex-col justify-between">
-                    <div>
-                      <span className="text-[12px] font-medium text-[#2997ff] tabular-nums">
-                        {stage.step}
-                      </span>
-                      <h3 className="mt-2 text-[17px] font-semibold tracking-[-0.01em] text-white">
-                        {stage.title}
-                      </h3>
-                    </div>
-                    <p className="mt-3 text-[14px] leading-[1.55] text-[#a1a1a6]">
-                      {stage.detail}
-                    </p>
-                  </div>
-                </SpotlightCard>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
+      {/* 6. Development Process — Pinned Dark Storytelling Chapter */}
+      <PinnedProcessStage stages={PROCESS_STAGES} />
 
       {/* 7. Portfolio Preview */}
       <Section variant="white" id="portfolio">
@@ -751,9 +622,11 @@ export const HomePage: React.FC = () => {
             </Reveal>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-5">
               <Reveal direction="up" delay={0.08}>
-                <Button to="/contact" variant="primary" size="lg">
-                  Start Your Project
-                </Button>
+                <MagneticButton>
+                  <Button to="/contact" variant="primary" size="lg" data-cursor="Let’s Talk">
+                    Start Your Project
+                  </Button>
+                </MagneticButton>
               </Reveal>
               <Reveal direction="up" delay={0.14}>
                 <Button to="/services" variant="link" size="lg">
